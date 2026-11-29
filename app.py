@@ -73,12 +73,16 @@ with tab_participante:
     if not sorteo:
         st.info("El sorteo todavía no se ha realizado. ¡Vuelve pronto!")
     else:
-        nombre = st.selectbox(
-            "Elige tu nombre", PARTICIPANTES, index=None, placeholder="Tu nombre..."
+        escrito = st.text_input("Escribe tu nombre", placeholder="Tu nombre...").strip()
+        # Acepta mayúsculas o minúsculas
+        nombre = next(
+            (p for p in PARTICIPANTES if p.casefold() == escrito.casefold()), None
         )
+        if escrito and not nombre:
+            st.error("Ese nombre no está en la lista. Revisa cómo lo escribiste.")
         if nombre:
             with st.container(border=True):
-                st.markdown(" ### Activa el boton para ver tu amigo secreto")
+                st.markdown("### 👇 Interruptor")
                 if st.toggle("Mostrar mi amigo secreto", key=f"ver_{nombre}"):
                     if nombre in sorteo:
                         st.success(f"🎁 {nombre}, tu amigo secreto es: **{sorteo[nombre]}**")
