@@ -82,7 +82,7 @@ with tab_participante:
             st.error("Ese nombre no está en la lista. Revisa cómo lo escribiste.")
         if nombre:
             with st.container(border=True):
-                st.markdown("### 👇 Interruptor")
+                st.markdown("### 👇 Activar Boton")
                 if st.toggle("Mostrar mi amigo secreto", key=f"ver_{nombre}"):
                     if nombre in sorteo:
                         st.success(f"🎁 {nombre}, tu amigo secreto es: **{sorteo[nombre]}**")
